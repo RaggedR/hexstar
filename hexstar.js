@@ -215,30 +215,30 @@ function frame() {
 
     // ── Interlace ───────────────────────────────────────────
     ctx.beginPath();
-    ctx.strokeStyle = hsvToRgb(cellHue + 0.15, 0.7, 0.5 + 0.5 * wave);
-    ctx.lineWidth = 1;
+    ctx.strokeStyle = hsvToRgb(cellHue + 0.15, 0.7, 0.7 + 0.3 * wave);
+    ctx.lineWidth = 1.5;
     drawLines(interlaceLines(cx, cy, hSize * 0.95 * sizePulse, morph), cx, cy, cellAngle);
     ctx.stroke();
 
     // ── Rosette ─────────────────────────────────────────────
     ctx.beginPath();
-    ctx.strokeStyle = hsvToRgb(cellHue + 0.5, 0.6, 0.3 + 0.4 * wave);
+    ctx.strokeStyle = hsvToRgb(cellHue + 0.5, 0.6, 0.5 + 0.5 * wave);
     const rosettePhase = t * 20 + dist * 0.1;
     drawLines(rosetteLines(cx, cy, hSize * 0.4 * sizePulse, 6, rosettePhase), cx, cy, cellAngle * 0.5);
     ctx.stroke();
 
     // ── Star of David ───────────────────────────────────────
     ctx.beginPath();
-    ctx.strokeStyle = hsvToRgb(cellHue, 0.9, 0.6 + 0.4 * wave);
-    ctx.lineWidth = 1.2;
+    ctx.strokeStyle = hsvToRgb(cellHue, 0.9, 0.8 + 0.2 * wave);
+    ctx.lineWidth = 2;
     const starSize = hSize * (0.45 + 0.2 * Math.sin(t * 0.5 + dist * 0.005)) * sizePulse;
     drawLines(starOfDavidLines(cx, cy, starSize), cx, cy, cellAngle);
     ctx.stroke();
 
     // ── Hex border ──────────────────────────────────────────
     ctx.beginPath();
-    ctx.strokeStyle = hsvToRgb(cellHue + 0.33, 0.4, 0.25 + 0.2 * wave);
-    ctx.lineWidth = 0.8;
+    ctx.strokeStyle = hsvToRgb(cellHue + 0.33, 0.5, 0.4 + 0.3 * wave);
+    ctx.lineWidth = 1;
     drawPolygon(hexCorners(cx, cy, hSize * sizePulse, 30), cx, cy, cellAngle);
     ctx.stroke();
   }
