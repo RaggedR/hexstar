@@ -7,16 +7,14 @@ const ctx = canvas.getContext('2d');
 
 let W, H;
 function resize() {
-  W = canvas.width = window.innerWidth * devicePixelRatio;
-  H = canvas.height = window.innerHeight * devicePixelRatio;
-  ctx.scale(devicePixelRatio, devicePixelRatio);
+  W = canvas.width = window.innerWidth;
+  H = canvas.height = window.innerHeight;
+  // Full clear on resize to avoid artifacts
+  ctx.fillStyle = '#0a0c1c';
+  ctx.fillRect(0, 0, W, H);
 }
 resize();
 window.addEventListener('resize', resize);
-
-// Actual CSS pixels for geometry
-function cssW() { return window.innerWidth; }
-function cssH() { return window.innerHeight; }
 
 const HEX_SIZE = 60;
 const TAU = Math.PI * 2;
@@ -169,8 +167,8 @@ function drawPolygon(pts, cx, cy, angle) {
 let t = 0;
 
 function frame() {
-  const w = cssW();
-  const h = cssH();
+  const w = W;
+  const h = H;
 
   // Trail: semi-transparent overlay
   ctx.fillStyle = 'rgba(10, 12, 28, 0.15)';
@@ -251,5 +249,5 @@ function frame() {
 
 // First frame: full clear
 ctx.fillStyle = '#0a0c1c';
-ctx.fillRect(0, 0, cssW(), cssH());
+ctx.fillRect(0, 0, W, H);
 requestAnimationFrame(frame);
