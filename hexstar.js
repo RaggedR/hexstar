@@ -195,9 +195,9 @@ function frame() {
     const angToCtr = Math.atan2(dy, dx);
 
     // Wave interference
-    const w1 = Math.exp(-(dist - wave1r) ** 2 / 15000);
-    const w2 = Math.exp(-(dist - wave2r) ** 2 / 20000);
-    const w3 = Math.exp(-(dist - wave3r) ** 2 / 25000);
+    const w1 = Math.exp(-((dist - wave1r) ** 2) / 15000);
+    const w2 = Math.exp(-((dist - wave2r) ** 2) / 20000);
+    const w3 = Math.exp(-((dist - wave3r) ** 2) / 25000);
     const wave = Math.min(1, w1 + w2 + w3);
 
     // Per-cell hue
